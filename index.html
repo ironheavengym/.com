@@ -1,0 +1,534 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <title>Iron Heaven Gym | Islamabad</title>
+  <meta name="description" content="Iron Heaven Gym on GT Road, Jhangi Sayedan, Islamabad. Strength training, muscle building and general fitness. Rated 5.0 by the local community." />
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --primary: #ff6b00;
+      --primary-hover: #ff7f1a;
+      --text: #ffffff;
+      --text-muted: #a3a3a3;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+    /* Scroll Progress */
+    #scrollProgress {
+      position: fixed;
+      top: 0; left: 0; height: 3px;
+      background: var(--primary);
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s ease-out;
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    /* Scroll Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-left.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    /* Gradients & Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #ffd39a 30%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bg-glow {
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(255,107,0,0.12) 0%, rgba(0,0,0,0) 70%);
+      top: -300px;
+      right: -200px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 107, 0, 0.4);
+      box-shadow: 0 10px 30px rgba(255, 107, 0, 0.08);
+    }
+    .icon-box {
+      width: 3.5rem; height: 3.5rem;
+      border-radius: 1rem;
+      background: rgba(255, 107, 0, 0.1);
+      color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.875rem 1.75rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(255, 107, 0, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 107, 0, 0.4);
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: #fff;
+      background: rgba(255,255,255,0.03);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      background: rgba(255, 107, 0, 0.1);
+    }
+
+    /* Rating Bars */
+    .bar-container {
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .bar-fill.animate {
+      width: var(--target-width);
+    }
+
+    /* Programs */
+    .program-item {
+      display: flex;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, padding-left 0.3s ease;
+    }
+    .program-item:hover {
+      padding-left: 1rem;
+      background: linear-gradient(90deg, rgba(255,107,0,0.05) 0%, transparent 100%);
+    }
+    .program-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.05);
+      margin-right: 1.5rem;
+      transition: color 0.3s ease;
+      line-height: 1;
+    }
+    .program-item:hover .program-num {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress"></div>
+
+  <!-- Header -->
+  <header class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-[0_0_20px_rgba(255,107,0,0.3)]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <path d="M4 9v6M8 7v10M16 7v10M20 9v6M3 12h18"/>
+          </svg>
+        </div>
+        <span class="text-xl font-black tracking-tight">Iron Heaven</span>
+      </a>
+
+      <nav class="hidden md:flex gap-8 items-center">
+        <a href="#about" class="text-sm font-semibold text-gray-400 hover:text-white transition">About</a>
+        <a href="#training" class="text-sm font-semibold text-gray-400 hover:text-white transition">Training</a>
+        <a href="#reviews" class="text-sm font-semibold text-gray-400 hover:text-white transition">Reviews</a>
+        <a href="#visit" class="text-sm font-semibold text-gray-400 hover:text-white transition">Visit</a>
+      </nav>
+
+      <div class="hidden md:block">
+        <a href="tel:+923175445206" class="btn btn-primary text-sm py-3 px-6">Call Now</a>
+      </div>
+
+      <button id="menuBtn" class="md:hidden text-white focus:outline-none" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-black border-b border-white/10 p-6 flex flex-col gap-6">
+      <a href="#about" class="text-gray-300 font-semibold">About</a>
+      <a href="#training" class="text-gray-300 font-semibold">Training</a>
+      <a href="#reviews" class="text-gray-300 font-semibold">Reviews</a>
+      <a href="#visit" class="text-gray-300 font-semibold">Visit</a>
+      <a href="tel:+923175445206" class="btn btn-primary w-full">Call Now</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden flex items-center min-h-screen">
+      <div class="bg-glow"></div>
+      <div class="max-w-7xl mx-auto px-6 relative z-10 w-full">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-bold mb-6">
+              <span class="text-base leading-none">★★★★★</span> 5.0 Rated by community
+            </div>
+            <h1 class="reveal delay-100 text-5xl md:text-7xl font-black leading-tight mb-6">
+              Build strength in <br><span class="text-gradient">Iron Heaven.</span>
+            </h1>
+            <p class="reveal delay-200 text-gray-400 text-lg mb-8 max-w-lg leading-relaxed">
+              A focused gym experience in Jhangi Sayedan, Islamabad for lifters, beginners, and anyone ready to train with purpose.
+            </p>
+            <div class="reveal delay-300 flex flex-wrap gap-4 mb-12">
+              <a href="tel:+923175445206" class="btn btn-primary">Call Now</a>
+              <a href="#visit" class="btn btn-outline">Get Directions</a>
+            </div>
+            
+            <div class="reveal delay-400 grid grid-cols-3 gap-4 max-w-lg">
+              <div class="bg-white/5 border border-white/10 p-5 rounded-2xl hover:border-orange-500/30 transition-colors">
+                <div class="text-3xl font-black text-orange-500 mb-1">5.0</div>
+                <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Rating</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 p-5 rounded-2xl hover:border-orange-500/30 transition-colors">
+                <div class="text-3xl font-black text-orange-500 mb-1">20</div>
+                <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Reviews</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 p-5 rounded-2xl hover:border-orange-500/30 transition-colors">
+                <div class="text-3xl font-black text-orange-500 mb-1">6 AM</div>
+                <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Opens Sat</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="reveal-right delay-200 relative hidden md:block">
+            <div class="relative rounded-3xl overflow-hidden border border-white/10 aspect-[4/5] bg-gray-900 shadow-2xl">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Gym Interior" class="hero-parallax-img absolute inset-0 w-full h-[120%] object-cover opacity-60 grayscale mix-blend-luminosity will-change-transform">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
+              <div class="absolute bottom-10 left-10 right-10">
+                <div class="text-orange-500 font-bold text-xs tracking-widest mb-2">PREMIUM EQUIPMENT</div>
+                <h3 class="text-4xl font-black">Train with purpose.</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-[#080808] border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="reveal mb-16 text-center md:text-left flex flex-col md:flex-row justify-between items-end gap-6">
+          <div>
+            <div class="text-orange-500 font-bold tracking-widest text-sm mb-3 uppercase">Why Iron Heaven</div>
+            <h2 class="text-4xl md:text-5xl font-black">Train harder. Stay consistent.</h2>
+          </div>
+          <p class="text-gray-400 max-w-md text-sm md:text-base">Iron Heaven is built around practical strength, steady progress, and a motivating local training environment.</p>
+        </div>
+        
+            <div class="grid md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div class="card reveal delay-100">
+            <div class="icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M4 8l-2 2 4 4 2-2M16 12l2-2 4 4-2 2M8 4l-2 2 4 4 2-2M12 16l2-2 4 4-2 2"/></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Strength-first atmosphere</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">A serious, energetic space for focused lifting sessions and progressive workouts.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="card reveal delay-200">
+            <div class="icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Results without guesswork</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Train with intention, track your performance, and build habits that last beyond one session.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="card reveal delay-300">
+            <div class="icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Local fitness community</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Located on GT Road in Jhangi Sayedan for convenient access in Islamabad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Section -->
+    <section id="training" class="py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="reveal mb-16">
+          <div class="text-orange-500 font-bold tracking-widest text-sm mb-3 uppercase">Training focus</div>
+          <h2 class="text-4xl md:text-5xl font-black">Everything you need for a stronger routine.</h2>
+        </div>
+        
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="reveal-left">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Weightlifting" class="rounded-3xl border border-white/10 shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+          </div>
+          <div class="flex flex-col">
+            <div class="program-item reveal-right delay-100">
+              <div class="program-num">01</div>
+              <div>
+                <h3 class="text-xl font-bold mb-1">Strength Training</h3>
+                <p class="text-gray-400 text-sm">Build foundational power with focused weight training and progressive overload.</p>
+              </div>
+            </div>
+            <div class="program-item reveal-right delay-200">
+              <div class="program-num">02</div>
+              <div>
+                <h3 class="text-xl font-bold mb-1">Muscle Building</h3>
+                <p class="text-gray-400 text-sm">Structured sessions for hypertrophy, form, intensity, and long-term consistency.</p>
+              </div>
+            </div>
+            <div class="program-item reveal-right delay-300">
+              <div class="program-num">03</div>
+              <div>
+                <h3 class="text-xl font-bold mb-1">General Fitness</h3>
+                <p class="text-gray-400 text-sm">Improve daily energy, conditioning, mobility, and confidence in the gym.</p>
+              </div>
+            </div>
+            <div class="program-item reveal-right delay-400 border-b-0">
+              <div class="program-num">04</div>
+              <div>
+                <h3 class="text-xl font-bold mb-1">Beginner Friendly</h3>
+                <p class="text-gray-400 text-sm">Start with simple routines, safe movement patterns, and steady improvements.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-[#080808] border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="reveal mb-16 text-center">
+          <div class="text-orange-500 font-bold tracking-widest text-sm mb-3 uppercase">Reviews</div>
+          <h2 class="text-4xl md:text-5xl font-black">Rated 5.0 by the local community.</h2>
+        </div>
+        
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div class="card reveal flex flex-col items-center justify-center text-center py-12">
+            <div class="text-8xl font-black text-gradient mb-4">5.0</div>
+            <div class="text-orange-500 text-3xl mb-4 tracking-widest">★★★★★</div>
+            <p class="text-gray-400 font-medium">Based on 20 reviews</p>
+          </div>
+          <div class="card reveal delay-200 flex flex-col justify-center">
+            <h3 class="text-xl font-bold mb-8">Rating Breakdown</h3>
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-2 text-gray-300"><span>5 Star</span> <span>100%</span></div>
+                <div class="bar-container"><div class="bar-fill" style="--target-width: 100%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-2 text-gray-400"><span>4 Star</span> <span>0%</span></div>
+                <div class="bar-container"><div class="bar-fill" style="--target-width: 0%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-2 text-gray-400"><span>3 Star</span> <span>0%</span></div>
+                <div class="bar-container"><div class="bar-fill" style="--target-width: 0%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Section -->
+    <section id="visit" class="py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="reveal mb-16">
+          <div class="text-orange-500 font-bold tracking-widest text-sm mb-3 uppercase">Visit</div>
+          <h2 class="text-4xl md:text-5xl font-black">Plan your next workout.</h2>
+        </div>
+        
+            <div class="grid md:grid-cols-2 gap-8">
+          <div class="card reveal">
+            <h3 class="text-2xl font-bold mb-8">Opening Hours</h3>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-4 h-4 rounded-full bg-red-500 shadow-[0_0_15px_rgba(239,68,68,0.8)] animate-pulse"></div>
+              <div>
+                <div class="text-xl font-bold">Closed</div>
+                <div class="text-gray-400 text-sm">Opens 6 AM Sat</div>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm mb-8 leading-relaxed">The listing status shows "Closed · Opens 6 AM Sat". Call before visiting to confirm the latest hours.</p>
+            <a href="tel:+923175445206" class="btn btn-primary w-full">Confirm Hours</a>
+          </div>
+          <div class="card reveal delay-200">
+            <h3 class="text-2xl font-bold mb-8">Location</h3>
+            <div class="bg-black/50 rounded-2xl p-6 mb-8 border border-white/5">
+              <p class="text-gray-300 font-medium leading-relaxed">
+                <svg class="inline-block w-5 h-5 mr-2 text-orange-500 -mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                JWFW+4Q2, GT Rd,<br>Jhangi Sayedan, Islamabad, Pakistan
+              </p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=JWFW%2B4Q2%2C%20GT%20Rd%2C%20Jhangi%20Sayedan%2C%20Islamabad%2C%20Pakistan" target="_blank" rel="noopener" class="btn btn-outline w-full">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-white/5 bg-[#030303]">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-gray-500 text-sm text-center md:text-left">
+        <strong class="text-white text-lg block mb-1">Iron Heaven</strong>
+        &copy; 2023 Iron Heaven Gym. All rights reserved.
+      </div>
+      <div class="flex gap-8 text-sm font-semibold text-gray-400">
+        <a href="#about" class="hover:text-orange-500 transition">About</a>
+        <a href="#training" class="hover:text-orange-500 transition">Training</a>
+        <a href="#reviews" class="hover:text-orange-500 transition">Reviews</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Scroll Progress & Parallax
+      const progressBar = document.getElementById('scrollProgress');
+      const heroImg = document.querySelector('.hero-parallax-img');
+      
+      const handleScroll = () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        progressBar.style.width = scrolled + '%';
+
+        // Subtle Hero Parallax
+        if (heroImg && winScroll < window.innerHeight) {
+          heroImg.style.transform = `translateY(${winScroll * 0.25}px)`;
+        }
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Reveal Observer
+      const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+      const revealOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+      };
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        });
+      }, revealOptions);
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // Animate Rating Bars
+      const bars = document.querySelectorAll('.bar-fill');
+      const barObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('animate');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.5 });
+
+      bars.forEach(bar => barObserver.observe(bar));
+
+      // Mobile Menu Toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close mobile menu on link click
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
